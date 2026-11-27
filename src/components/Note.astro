@@ -1,7 +1,12 @@
 ---
-import { render } from "astro:content";
+import { render, type CollectionEntry } from "astro:content";
 import { getSyndication } from "../helpers/syndication";
-import { useTranslations } from "../helpers/translations";
+import { type Lang, useTranslations } from "../helpers/translations";
+
+interface Props {
+  entry: CollectionEntry<"notes">;
+  locale: Lang;
+}
 
 const { entry } = Astro.props;
 const { date, lang, media = [], plain = false } = entry.data;
