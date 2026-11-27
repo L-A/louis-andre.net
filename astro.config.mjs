@@ -6,8 +6,8 @@ import {
 
 import sitemap from "@astrojs/sitemap";
 
-const isPaginatedNoteList = (url) =>
-  /^\/(?:fr\/)?notes\/\d+\/?$/.test(new URL(url).pathname);
+const isNotesSubPage = (url) =>
+  /^\/(?:fr\/)?notes\/.+\/?$/.test(new URL(url).pathname);
 
 // https://astro.build/config
 export default defineConfig({
@@ -58,7 +58,7 @@ export default defineConfig({
           fr: "fr-CA",
         },
       },
-      filter: (page) => urlHasContentLang(page) && !isPaginatedNoteList(page),
+      filter: (page) => urlHasContentLang(page) && !isNotesSubPage(page),
       customPages: [...frenchJournalIds].map(
         (p) => `https://louis-andre.net/fr/journal/${p}/`,
       ),
