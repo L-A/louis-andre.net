@@ -27,6 +27,7 @@ const { page } = Astro.props;
     fr: "Des pensées partageables",
   })}
   noindex={page.currentPage > 1}
+  rss={{ title: "Louis-André's Notes", link: "/notes/rss.xml" }}
 >
   <header>
     <h2>

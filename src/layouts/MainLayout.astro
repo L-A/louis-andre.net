@@ -16,6 +16,7 @@ interface Props {
   atUri?: string;
   singleLang?: Lang;
   noindex?: boolean;
+  rss?: { title: string; link: string };
 }
 
 const {
@@ -26,6 +27,7 @@ const {
   atUri,
   singleLang,
   noindex = false,
+  rss,
 } = Astro.props;
 const locale = getLocale(Astro.currentLocale);
 const countPath = getBarePath(Astro.originPathname, Astro.currentLocale);
@@ -42,6 +44,7 @@ const countPath = getBarePath(Astro.originPathname, Astro.currentLocale);
       image={image}
       noindex={noindex}
       singleLang={singleLang}
+      rss={rss}
     />
     <Font cssVariable="--font-plex" preload />
     <Font cssVariable="--font-plex-condensed" />
